@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stickman Teller</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            flex-direction: column; /* Endret til kolonne for å stable elementer */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .counter-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 20px; /* Litt avstand til stickman */
+        }
+
+        #count-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 0;
+        }
+
+        .stickman-container {
+            width: 150px; /* Økt størrelse for bedre synlighet */
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            border: 2px dashed #ccc; /* Visuelt skille klikkbart område */
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.1s ease-out; /* Litt animasjon ved klikk */
+        }
+
+        .stickman-container:active {
+            transform: scale(0.98); /* Litt "trykk" effekt */
+        }
+
+        .head {
+            width: 40px;
+            height: 40px;
+            background-color: black;
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+        }
+
+        .body {
+            width: 5px;
+            height: 80px;
+            background-color: black;
+            position: absolute;
+            top: 60px;
+        }
+
+        .arm.left {
+            width: 40px;
+            height: 5px;
+            background-color: black;
+            position: absolute;
+            top: 75px;
+            left: calc(50% - 25px); /* Juster venstre armposisjon */
+            transform: rotate(-30deg);
+            transform-origin: right center;
+        }
+
+        .arm.right {
+            width: 40px;
+            height: 5px;
+            background-color: black;
+            position: absolute;
+            top: 75px;
+            right: calc(50% - 25px); /* Juster høyre armposisjon */
+            transform: rotate(30deg);
+            transform-origin: left center;
+        }
+
+        .leg.left {
+            width: 5px;
+            height: 60px;
+            background-color: black;
+            position: absolute;
+            top: 130px;
+            left: calc(50% - 15px); /* Juster venstre benposisjon */
+            transform: rotate(15deg);
+            transform-origin: top center;
+        }
+
+        .leg.right {
+            width: 5px;
+            height: 60px;
+            background-color: black;
+            position: absolute;
+            top: 130px;
+            right: calc(50% - 15px); /* Juster høyre benposisjon */
+            transform: rotate(-15deg);
+            transform-origin: top center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="counter-container">
+        <p id="count-display">0</p>
+    </div>
+    
+    <div class="stickman-container" id="stickman">
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+        <div class="leg left"></div>
+        <div class="leg right"></div>
+    </div>
+
+    <script>
+        const stickman = document.getElementById('stickman');
+        const countDisplay = document.getElementById('count-display');
+        let count = 0; // Starttelling fra 0
+
+        stickman.addEventListener('click', () => {
+            count++; // Øk telleren med 1
+            countDisplay.textContent = count; // Oppdater teksten på skjermen
+        });
+    </script>
+
+</body>
+</html>
